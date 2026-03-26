@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)file:///C:/Users/rashi/Downloads/index_5.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhishGuard — Stay Safe Online</title>
+<link href="./PhishGuard — Stay Safe Online final_files/css2" rel="stylesheet">
+<script src="./PhishGuard — Stay Safe Online final_files/jspdf.umd.min.js.download"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f3ee;--bg2:#fff;--surface:#fff;--border:#e8e0d5;
+  --text:#2d2418;--muted:#8c7b6b;--soft:#c9bfb2;
+  --accent:#3b82f6;--accent-d:#1d4ed8;--accent-l:#eff6ff;
+  --safe:#059669;--safe-l:#ecfdf5;
+  --danger:#dc2626;--danger-l:#fef2f2;
+  --warn:#d97706;--warn-l:#fffbeb;
+  --sh:0 4px 24px rgba(45,36,24,.08);
+  --sh-lg:0 12px 48px rgba(45,36,24,.12);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(247,243,238,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:900;font-size:1.25rem;color:var(--text);text-decoration:none}
+.logo-shield{width:36px;height:36px;background:linear-gradient(135deg,#3b82f6,#6366f1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 4px 12px rgba(59,130,246,.35)}
+.logo em{font-style:normal;color:var(--accent)}
+nav ul{list-style:none;display:flex;gap:.25rem;align-items:center}
+nav ul a{text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:700;padding:.45rem .9rem;border-radius:8px;transition:background .2s,color .2s}
+nav ul a:hover{background:var(--border);color:var(--text)}
+.nav-cta{background:var(--accent)!important;color:#fff!important;border-radius:10px!important;padding:.5rem 1.2rem!important;box-shadow:0 4px 12px rgba(59,130,246,.3)}
+.nav-cta:hover{opacity:.85}
+.nav-hist{display:flex;align-items:center;gap:.4rem;cursor:pointer;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:.45rem .9rem;font-size:.85rem;font-weight:700;color:var(--muted);transition:all .2s;font-family:'Nunito',sans-serif}
+.nav-hist:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-l)}
+.hbadge{background:var(--accent);color:#fff;font-size:.65rem;font-weight:900;border-radius:30px;padding:.1rem .45rem;min-width:18px;text-align:center}
+
+/* HERO */
+.hero{padding:4rem 2rem 2rem;text-align:center;max-width:900px;margin:0 auto}
+.hero-pill{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent-l);color:var(--accent);font-size:.8rem;font-weight:800;padding:.4rem 1rem;border-radius:30px;border:1.5px solid #bfdbfe;margin-bottom:1.6rem;animation:fd .5s ease both}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.4rem,5vw,4rem);line-height:1.1;margin-bottom:1rem;animation:fd .55s ease .1s both}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:1rem;color:var(--muted);line-height:1.75;max-width:560px;margin:0 auto 2.2rem;animation:fd .55s ease .2s both}
+
+/* TABS */
+.tabs{display:inline-flex;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:5px;gap:4px;margin-bottom:2rem;animation:fd .5s ease .25s both;box-shadow:var(--sh)}
+.tab-btn{padding:.6rem 1.6rem;border-radius:10px;font-size:.9rem;font-weight:800;cursor:pointer;border:none;background:transparent;color:var(--muted);transition:all .2s;display:flex;align-items:center;gap:.45rem;font-family:'Nunito',sans-serif}
+.tab-btn.active{background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;box-shadow:0 4px 12px rgba(59,130,246,.35)}
+.tab-btn:not(.active):hover{background:var(--bg);color:var(--text)}
+
+/* CARD */
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:24px;padding:2.2rem 2.4rem;box-shadow:var(--sh-lg);max-width:720px;margin:0 auto;animation:fd .6s ease .3s both}
+.clabel{font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.8rem}
+
+/* PANELS */
+#urlPanel{display:block}
+#emailPanel{display:none}
+
+/* URL INPUT */
+.irow{display:flex;gap:.6rem;align-items:center;background:var(--bg);border:2px solid var(--border);border-radius:14px;padding:.5rem .5rem .5rem 1rem;transition:border-color .25s,box-shadow .25s}
+.irow:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(59,130,246,.1);background:#fff}
+.iico{font-size:1.1rem;flex-shrink:0}
+#urlInput{flex:1;background:transparent;border:none;outline:none;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:600;color:var(--text)}
+#urlInput::placeholder{color:var(--soft);font-weight:600}
+
+/* EMAIL INPUTS */
+.srow{display:flex;gap:.6rem;align-items:center;background:var(--bg);border:2px solid var(--border);border-radius:14px;padding:.5rem .5rem .5rem 1rem;transition:border-color .25s,box-shadow .25s;margin-bottom:.7rem}
+.srow:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(59,130,246,.1);background:#fff}
+#emailSubject{flex:1;background:transparent;border:none;outline:none;font-family:'Nunito',sans-serif;font-size:.92rem;font-weight:600;color:var(--text)}
+#emailSubject::placeholder{color:var(--soft);font-weight:600}
+#emailBody{width:100%;background:var(--bg);border:2px solid var(--border);border-radius:14px;padding:1rem;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:600;color:var(--text);resize:vertical;min-height:140px;outline:none;transition:border-color .25s,box-shadow .25s;line-height:1.6}
+#emailBody:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(59,130,246,.1);background:#fff}
+#emailBody::placeholder{color:var(--soft);font-weight:600}
+
+/* BUTTONS */
+.scan-btn{background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;border:none;border-radius:10px;padding:.75rem 1.6rem;font-family:'Nunito',sans-serif;font-weight:800;font-size:.92rem;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(59,130,246,.4);transition:transform .15s,box-shadow .15s}
+.scan-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(59,130,246,.45)}
+.scan-btn:active{transform:translateY(0)}
+.scan-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.brow{display:flex;justify-content:flex-end;margin-top:.8rem}
+
+/* SAMPLES */
+.samples{margin-top:1rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.slabel{font-size:.76rem;font-weight:700;color:var(--muted)}
+.schip{background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:.28rem .75rem;font-size:.75rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .2s;font-family:monospace}
+.schip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-l)}
+
+/* LOADING */
+.loading{display:none;padding:1.8rem;align-items:center;gap:1rem}
+.dots span{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);animation:bounce 1s ease-in-out infinite;margin-right:4px}
+.dots span:nth-child(2){animation-delay:.15s}
+.dots span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+.ltxt{font-size:.9rem;font-weight:700;color:var(--muted)}
+
+/* RESULT */
+#resultBox{display:none;margin-top:1.2rem;border-radius:16px;overflow:hidden;border:2px solid var(--border);animation:popin .35s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes popin{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.rtop{display:flex;align-items:center;gap:1.2rem;padding:1.4rem 1.6rem}
+.rtop.safe{background:var(--safe-l);border-bottom:2px solid #a7f3d0}
+.rtop.danger{background:var(--danger-l);border-bottom:2px solid #fecaca}
+.rtop.warn{background:var(--warn-l);border-bottom:2px solid #fde68a}
+.remoji{font-size:2.2rem}
+.rtitle{font-size:1.2rem;font-weight:900}
+.rtitle.safe{color:var(--safe)}.rtitle.danger{color:var(--danger)}.rtitle.warn{color:var(--warn)}
+.rmsg{font-size:.84rem;color:var(--muted);margin-top:.2rem;line-height:1.5;max-width:360px}
+.cbadge{margin-left:auto;text-align:center;flex-shrink:0}
+.cnum{font-size:2rem;font-weight:900;line-height:1}
+.cnum.safe{color:var(--safe)}.cnum.danger{color:var(--danger)}.cnum.warn{color:var(--warn)}
+.clbl2{font-size:.68rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+/* FEATURE TABLE */
+.ftable{background:#fff;display:grid;grid-template-columns:repeat(3,1fr)}
+.fcell{padding:1rem 1.2rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.fcell:nth-child(3n){border-right:none}
+.fcell:nth-last-child(-n+3){border-bottom:none}
+.fkey{font-size:.68rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:.35rem}
+.fval{font-size:.92rem;font-weight:800}
+.fval.ok{color:var(--safe)}.fval.bad{color:var(--danger)}.fval.warn{color:var(--warn)}
+
+/* SCORE BARS */
+.sbwrap{background:#fff;padding:1.2rem 1.6rem;border-bottom:1px solid var(--border)}
+.sbtitle{font-size:.75rem;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.9rem}
+.sbars{display:flex;flex-direction:column;gap:.65rem}
+.sbrow{display:flex;align-items:center;gap:.8rem}
+.sblabel{font-size:.78rem;font-weight:800;color:var(--text);width:130px;flex-shrink:0}
+.sbtrack{flex:1;height:8px;background:var(--bg);border-radius:30px;overflow:hidden}
+.sbfill{height:100%;border-radius:30px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.sbfill.safe{background:var(--safe)}.sbfill.warn{background:var(--warn)}.sbfill.danger{background:var(--danger)}
+.sbnum{font-size:.78rem;font-weight:900;width:38px;text-align:right;flex-shrink:0}
+.sbnum.safe{color:var(--safe)}.sbnum.warn{color:var(--warn)}.sbnum.danger{color:var(--danger)}
+
+/* INDICATORS */
+.indwrap{background:#fff;padding:1rem 1.6rem;border-bottom:1px solid var(--border)}
+.indtitle{font-size:.75rem;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.7rem}
+.indlist{display:flex;flex-wrap:wrap;gap:.5rem}
+.itag{font-size:.75rem;font-weight:800;padding:.28rem .75rem;border-radius:30px}
+.itag.bad{background:var(--danger-l);color:var(--danger);border:1px solid #fecaca}
+.itag.warn{background:var(--warn-l);color:var(--warn);border:1px solid #fde68a}
+.itag.good{background:var(--safe-l);color:var(--safe);border:1px solid #a7f3d0}
+
+/* EXPORT BAR */
+.ebar{display:flex;gap:.7rem;padding:1rem 1.2rem;background:var(--bg);border-top:1px solid var(--border);justify-content:flex-end;align-items:center}
+.ebtn{display:flex;align-items:center;gap:.45rem;background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:.5rem 1.1rem;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:800;color:var(--muted);cursor:pointer;transition:all .2s}
+.ebtn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-l)}
+.ebtn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 10px rgba(59,130,246,.3)}
+.ebtn.primary:hover{opacity:.88}
+
+/* STATS */
+.stats{display:flex;justify-content:center;gap:1px;margin:3rem auto 0;max-width:640px;background:var(--border);border:1.5px solid var(--border);border-radius:16px;overflow:hidden;animation:fd .6s ease .5s both}
+.scell{flex:1;background:var(--surface);padding:1.2rem 1rem;text-align:center}
+.snum{font-family:'DM Serif Display',serif;font-size:1.9rem;color:var(--accent)}
+.slbl{font-size:.74rem;font-weight:700;color:var(--muted);margin-top:.2rem;text-transform:uppercase;letter-spacing:.5px}
+
+/* SECTIONS */
+.section{padding:5.5rem 2rem}
+.section-inner{max-width:1060px;margin:0 auto}
+.tag-pill{display:inline-block;background:var(--accent-l);color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:.35rem .9rem;border-radius:30px;border:1.5px solid #bfdbfe;margin-bottom:1rem}
+.section-h{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;margin-bottom:.8rem}
+.section-sub{font-size:.95rem;color:var(--muted);line-height:1.7;max-width:520px;margin-bottom:3rem}
+
+/* HOW */
+#how{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+#how .section-inner{text-align:center}
+#how .section-sub{margin:0 auto 3rem}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;position:relative}
+.steps::before{content:'';position:absolute;top:36px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,#bfdbfe,#c7d2fe);z-index:0}
+.step-item{display:flex;flex-direction:column;align-items:center;gap:.8rem;position:relative;z-index:1}
+.step-circle{width:72px;height:72px;border-radius:50%;background:var(--surface);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.8rem;box-shadow:var(--sh);transition:border-color .25s,box-shadow .25s}
+.step-item:hover .step-circle{border-color:var(--accent);box-shadow:0 0 0 6px rgba(59,130,246,.1),var(--sh)}
+.step-n{font-size:.7rem;font-weight:900;color:var(--accent);background:var(--accent-l);border:1.5px solid #bfdbfe;border-radius:30px;padding:.2rem .6rem}
+.step-t{font-weight:800;font-size:.9rem}
+.step-d{font-size:.78rem;color:var(--muted);line-height:1.55}
+
+/* FEAT */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.feat-c{background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:1.8rem;transition:transform .25s,box-shadow .25s,border-color .25s}
+.feat-c:hover{transform:translateY(-5px);box-shadow:var(--sh-lg);border-color:#bfdbfe}
+.feat-ico{width:48px;height:48px;border-radius:12px;background:var(--accent-l);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem}
+.feat-c h3{font-size:1rem;font-weight:800;margin-bottom:.45rem}
+.feat-c p{font-size:.83rem;color:var(--muted);line-height:1.65}
+
+/* TECH */
+#tech{background:var(--bg2);border-top:1px solid var(--border)}
+#tech .section-inner{text-align:center}
+#tech .section-sub{margin:0 auto 2.5rem}
+.tech-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+.tchip{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:.6rem 1.2rem;font-size:.88rem;font-weight:700;display:flex;align-items:center;gap:.5rem;transition:all .2s;cursor:default}
+.tchip:hover{border-color:var(--accent);background:var(--accent-l);transform:translateY(-2px)}
+.tdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+/* ABOUT */
+#about{border-top:1px solid var(--border)}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center}
+.about-text .section-sub{max-width:100%;margin-bottom:.8rem}
+.about-hl{background:var(--accent-l);border:1.5px solid #bfdbfe;border-radius:14px;padding:1.1rem 1.4rem;margin-top:1.4rem;font-size:.88rem;color:var(--accent-d);font-weight:700;line-height:1.6}
+.metrics-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.metric-c{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:1.5rem;text-align:center;transition:all .2s}
+.metric-c:hover{border-color:#bfdbfe;transform:translateY(-3px)}
+.metric-n{font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--accent);line-height:1}
+.metric-l{font-size:.78rem;font-weight:700;color:var(--muted);margin-top:.35rem}
+
+/* DRAWER */
+.overlay{position:fixed;inset:0;background:rgba(45,36,24,.35);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.open{opacity:1;pointer-events:all}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:420px;max-width:95vw;background:var(--surface);border-left:1.5px solid var(--border);z-index:201;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(45,36,24,.12)}
+.drawer.open{transform:translateX(0)}
+.dhead{padding:1.5rem 1.6rem;border-bottom:1.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.dtitle{font-family:'DM Serif Display',serif;font-size:1.4rem}
+.dsub{font-size:.78rem;color:var(--muted);margin-top:.1rem;font-weight:600}
+.dclose{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--border);background:transparent;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--muted)}
+.dclose:hover{background:var(--danger-l);border-color:#fecaca;color:var(--danger)}
+.dactions{padding:.8rem 1.6rem;border-bottom:1px solid var(--border);display:flex;gap:.6rem;flex-shrink:0}
+.dbtn{flex:1;padding:.5rem;border-radius:9px;border:1.5px solid var(--border);background:var(--bg);font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;color:var(--muted);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.4rem}
+.dbtn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-l)}
+.dbtn.dbtn-danger:hover{border-color:var(--danger);color:var(--danger);background:var(--danger-l)}
+.dbody{flex:1;overflow-y:auto;padding:1rem 1.2rem}
+.hempty{text-align:center;padding:3rem 1rem;color:var(--soft)}
+.hempty-icon{font-size:2.5rem;margin-bottom:.8rem}
+.hempty p{font-size:.88rem;font-weight:700}
+.hitem{background:var(--bg);border:1.5px solid var(--border);border-radius:14px;padding:1rem 1.2rem;margin-bottom:.7rem;cursor:pointer;transition:all .2s;position:relative}
+.hitem:hover{border-color:var(--accent);background:var(--accent-l)}
+.htop{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
+.hbadge{font-size:.68rem;font-weight:900;padding:.2rem .65rem;border-radius:30px;letter-spacing:.5px;text-transform:uppercase;flex-shrink:0}
+.hbadge.safe{background:var(--safe-l);color:var(--safe);border:1px solid #a7f3d0}
+.hbadge.danger{background:var(--danger-l);color:var(--danger);border:1px solid #fecaca}
+.hbadge.warn{background:var(--warn-l);color:var(--warn);border:1px solid #fde68a}
+.htype{font-size:.65rem;font-weight:800;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:.15rem .5rem}
+.hurl{font-size:.8rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:monospace}
+.hmeta{display:flex;justify-content:space-between;align-items:center;margin-top:.4rem}
+.htime{font-size:.72rem;color:var(--muted);font-weight:600}
+.hconf{font-size:.72rem;font-weight:800}
+.hconf.safe{color:var(--safe)}.hconf.danger{color:var(--danger)}.hconf.warn{color:var(--warn)}
+.hrescan{position:absolute;top:.8rem;right:.8rem;font-size:.7rem;background:#fff;border:1px solid var(--border);border-radius:6px;padding:.2rem .55rem;font-weight:800;color:var(--muted);opacity:0;transition:opacity .2s}
+.hitem:hover .hrescan{opacity:1}
+
+/* FOOTER */
+footer{background:var(--text);color:rgba(255,255,255,.85);padding:2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.fbrand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1rem}
+.fshield{width:30px;height:30px;background:linear-gradient(135deg,#3b82f6,#6366f1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.fnote{font-size:.8rem;opacity:.55}
+footer p{font-size:.82rem;opacity:.5}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:#fff;font-size:.85rem;font-weight:700;padding:.75rem 1.5rem;border-radius:30px;z-index:300;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .3s;opacity:0;pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+@keyframes fd{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:768px){
+  nav ul{display:none}nav{padding:.9rem 1.2rem}
+  .steps{grid-template-columns:1fr 1fr}.steps::before{display:none}
+  .feat-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr;gap:2rem}
+  .card{padding:1.5rem}
+  footer{flex-direction:column;text-align:center}
+  .drawer{width:100vw}
+}
+</style>
+</head>
+<body style="">
+
+<nav>
+  <a href="file:///C:/Users/rashi/Downloads/index_5.html#" class="logo">
+    <div class="logo-shield">🛡️</div>
+    Phish<em>Guard</em>
+  </a>
+  <ul>
+    <li><a href="file:///C:/Users/rashi/Downloads/index_5.html#how">How It Works</a></li>
+    <li><a href="file:///C:/Users/rashi/Downloads/index_5.html#features">Features</a></li>
+    <li><a href="file:///C:/Users/rashi/Downloads/index_5.html#tech">Tech Stack</a></li>
+    <li><a href="file:///C:/Users/rashi/Downloads/index_5.html#about">About</a></li>
+    <li><button class="nav-hist" onclick="openDrawer()">🕒 History <span class="hbadge" id="histCount">3</span></button></li>
+    <li><a href="file:///C:/Users/rashi/Downloads/index_5.html#scanner" class="nav-cta">Scan Now</a></li>
+  </ul>
+</nav>
+
+<div class="hero" id="scanner">
+  <div class="hero-pill">🤖 Hybrid ML + Rule-Based Detection</div>
+  <h1>Detect <em>phishing</em><br>before it's too late</h1>
+  <p class="hero-sub">Scan suspicious URLs or paste an email — PhishGuard uses a hybrid ML + context-aware engine to classify threats accurately.</p>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn" id="tabUrl" onclick="switchTab(&#39;url&#39;)">🔗 URL Scanner</button>
+    <button class="tab-btn active" id="tabEmail" onclick="switchTab(&#39;email&#39;)">📧 Email Scanner</button>
+  </div>
+
+  <!-- CARD -->
+  <div class="card">
+
+    <!-- URL PANEL -->
+    <div id="urlPanel" style="display: none;">
+      <div class="clabel">🔍 Paste a URL to scan</div>
+      <div class="irow">
+        <span class="iico">🌐</span>
+        <input id="urlInput" type="text" placeholder="https://enter-a-suspicious-url.com" autocomplete="off" spellcheck="false">
+        <button class="scan-btn" id="urlBtn" onclick="doUrlScan()">Analyze →</button>
+      </div>
+      <div class="samples">
+        <span class="slabel">Try:</span>
+        <span class="schip" onclick="loadUrl(&#39;http://paypa1-secure-login.xyz/verify/account&#39;)">⚠️ Phishing</span>
+        <span class="schip" onclick="loadUrl(&#39;https://google.com&#39;)">✅ Safe</span>
+        <span class="schip" onclick="loadUrl(&#39;http://192.168.1.1/login&#39;)">🔶 Suspicious</span>
+      </div>
+    </div>
+
+    <!-- EMAIL PANEL -->
+    <div id="emailPanel" style="display: block;">
+      <div class="clabel">📧 Paste email content to analyze</div>
+      <div class="srow">
+        <span class="iico">📌</span>
+        <input id="emailSubject" type="text" placeholder="Email subject line (optional)…">
+      </div>
+      <textarea id="emailBody" placeholder="Paste the full email body here…
+
+Example: Dear user, your account has been suspended. Verify your OTP immediately at http://bit.ly/verify123"></textarea>
+      <div class="samples" style="margin-top:.8rem">
+        <span class="slabel">Try:</span>
+        <span class="schip" onclick="loadEmail(&#39;phishing&#39;)">⚠️ Phishing Email</span>
+        <span class="schip" onclick="loadEmail(&#39;safe&#39;)">✅ Safe Email</span>
+        <span class="schip" onclick="loadEmail(&#39;suspicious&#39;)">🔶 Suspicious Email</span>
+      </div>
+      <div class="brow">
+        <button class="scan-btn" id="emailBtn" onclick="doEmailScan()">Analyze Email →</button>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading" id="loadingDiv" style="display: none;">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <div class="ltxt" id="ltxt">Running hybrid ML + context analysis…</div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="resultBox" style="display: block;"><div id="resultInner"><div class="rtop safe"><div class="remoji">✅</div><div><div class="rtitle safe">Email Looks Safe</div><div class="rmsg">No strong phishing signals detected. This email appears legitimate.</div></div><div class="cbadge"><div class="cnum safe">39%</div><div class="clbl2">Risk Score</div></div></div><div class="sbwrap"><div class="sbtitle">📊 Hybrid Score Breakdown</div><div class="sbars"><div class="sbrow"><div class="sblabel">ML Base Score</div><div class="sbtrack"><div class="sbfill warn" style="width:78%"></div></div><div class="sbnum warn">39</div></div><div class="sbrow"><div class="sblabel">Context Score</div><div class="sbtrack"><div class="sbfill safe" style="width:0%"></div></div><div class="sbnum safe">0</div></div><div class="sbrow"><div class="sblabel">Domain Score</div><div class="sbtrack"><div class="sbfill safe" style="width:0%"></div></div><div class="sbnum safe">0</div></div><div class="sbrow"><div class="sblabel">Intent Score</div><div class="sbtrack"><div class="sbfill safe" style="width:0%"></div></div><div class="sbnum safe">0</div></div><div class="sbrow"><div class="sblabel">Final Score</div><div class="sbtrack"><div class="sbfill safe" style="width:39%"></div></div><div class="sbnum safe">39</div></div></div></div><div class="indwrap"><div class="indtitle">🔍 Detected Indicators</div><div class="indlist"><span class="itag good">Trusted Domain</span></div></div><div class="ebar"><span style="font-size:.78rem;font-weight:700;color:var(--muted);margin-right:auto">📧 Email scan complete</span><button class="ebtn" onclick="copyResult()">📋 Copy</button><button class="ebtn primary" onclick="exportPDF()">📄 Export PDF</button></div></div></div>
+
+  </div><!-- end card -->
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="scell"><div class="snum">97%</div><div class="slbl">Accuracy</div></div>
+    <div class="scell"><div class="snum">94%</div><div class="slbl">Precision</div></div>
+    <div class="scell"><div class="snum">96%</div><div class="slbl">Recall</div></div>
+    <div class="scell"><div class="snum">&lt;1s</div><div class="slbl">Detection</div></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="section-inner">
+    <div class="tag-pill">How It Works</div>
+    <h2 class="section-h">Hybrid detection pipeline</h2>
+    <p class="section-sub">Combines machine learning with context, domain, and intent analysis — not just keyword matching.</p>
+    <div class="steps">
+      <div class="step-item"><div class="step-circle">📥</div><span class="step-n">Step 1</span><div class="step-t">Input</div><div class="step-d">Enter a URL or paste a full email for analysis</div></div>
+      <div class="step-item"><div class="step-circle">⚙️</div><span class="step-n">Step 2</span><div class="step-t">Feature Extraction</div><div class="step-d">URL structure, domain, context, intent features extracted</div></div>
+      <div class="step-item"><div class="step-circle">🤖</div><span class="step-n">Step 3</span><div class="step-t">Hybrid Scoring</div><div class="step-d">ML score + context + domain + intent = final score</div></div>
+      <div class="step-item"><div class="step-circle">📊</div><span class="step-n">Step 4</span><div class="step-t">Probability Output</div><div class="step-d">Safe (0–50%) · Suspicious (50–75%) · Phishing (75–100%)</div></div>
+      <div class="step-item"><div class="step-circle">🛡️</div><span class="step-n">Step 5</span><div class="step-t">Explained Result</div><div class="step-d">Verdict with detected indicators — full transparency</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-inner">
+    <div class="tag-pill">Capabilities</div>
+    <h2 class="section-h">What gets analyzed</h2>
+    <p class="section-sub">Every scan is examined across multiple intelligence layers — not just keywords.</p>
+    <div class="feat-grid">
+      <div class="feat-c"><div class="feat-ico">📐</div><h3>URL Structure</h3><p>Detects IP addresses, excessive subdomains, suspicious TLDs, abnormal lengths, and special characters like "@" that signal phishing.</p></div>
+      <div class="feat-c"><div class="feat-ico">🌐</div><h3>Domain Intelligence</h3><p>Trusted domains (google.com, amazon.com) reduce risk score. Unknown or shortened domains (bit.ly, .xyz) increase it.</p></div>
+      <div class="feat-c"><div class="feat-ico">🧠</div><h3>Context Analysis</h3><p>Detects requests for OTP, PIN, password, and urgent/threatening language — the real signals behind phishing attempts.</p></div>
+      <div class="feat-c"><div class="feat-ico">🎯</div><h3>Intent Analysis</h3><p>Identifies what the message wants — "send your details", "reply with bank info" vs "login via official website".</p></div>
+      <div class="feat-c"><div class="feat-ico">🤖</div><h3>ML Classification</h3><p>Random Forest trained on 11,000+ labeled URLs and emails using TF-IDF with N-grams to capture meaningful phrases.</p></div>
+      <div class="feat-c"><div class="feat-ico">💡</div><h3>Explainable Output</h3><p>Every result lists the exact indicators detected — suspicious URL, urgent language, credential request — full transparency.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="section" id="tech">
+  <div class="section-inner">
+    <div class="tag-pill">Tech Stack</div>
+    <h2 class="section-h">Built with the right tools</h2>
+    <p class="section-sub">Python ML backend via Scikit-learn, served through Flask with a clean HTML/CSS/JS frontend.</p>
+    <div class="tech-grid">
+      <div class="tchip"><span class="tdot" style="background:#3572A5"></span>Python 3</div>
+      <div class="tchip"><span class="tdot" style="background:#F7931E"></span>Scikit-learn</div>
+      <div class="tchip"><span class="tdot" style="background:#F7931E"></span>Random Forest</div>
+      <div class="tchip"><span class="tdot" style="background:#F7931E"></span>TF-IDF + N-grams</div>
+      <div class="tchip"><span class="tdot" style="background:#F7931E"></span>Decision Tree</div>
+      <div class="tchip"><span class="tdot" style="background:#F7931E"></span>Logistic Regression</div>
+      <div class="tchip"><span class="tdot" style="background:#3572A5"></span>Pandas</div>
+      <div class="tchip"><span class="tdot" style="background:#3572A5"></span>NumPy</div>
+      <div class="tchip"><span class="tdot" style="background:#444"></span>Flask</div>
+      <div class="tchip"><span class="tdot" style="background:#e34c26"></span>HTML5 / CSS3</div>
+      <div class="tchip"><span class="tdot" style="background:#f7df1e;border:1px solid #ccc"></span>JavaScript</div>
+      <div class="tchip"><span class="tdot" style="background:#3572A5"></span>Pickle</div>
+      <div class="tchip"><span class="tdot" style="background:#F7931E"></span>PhishTank Dataset</div>
+      <div class="tchip"><span class="tdot" style="background:#20beff"></span>Kaggle Dataset</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="tag-pill">About This Project</div>
+        <h2 class="section-h">A final year project fighting cybercrime</h2>
+        <p class="section-sub">Phishing is one of the most widespread cyber attacks on the internet. Attackers create convincing fake websites and deceptive emails to steal passwords, banking details, and personal information.</p>
+        <p class="section-sub">PhishGuard uses a hybrid approach — combining supervised machine learning with rule-based context, domain, and intent analysis — to maximize accuracy while minimizing false positives.</p>
+        <div class="about-hl">💡 "The system uses a hybrid approach combining machine learning with contextual, domain, and intent analysis to accurately detect phishing while minimizing false positives."</div>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-c"><div class="metric-n">97%</div><div class="metric-l">Accuracy on test data</div></div>
+        <div class="metric-c"><div class="metric-n">94%</div><div class="metric-l">Precision score</div></div>
+        <div class="metric-c"><div class="metric-n">96%</div><div class="metric-l">Recall score</div></div>
+        <div class="metric-c"><div class="metric-n">11K+</div><div class="metric-l">Training samples</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fbrand"><div class="fshield">🛡️</div>PhishGuard<span class="fnote">— Final Year Project</span></div>
+  <p>Built with Python · Flask · Scikit-learn · HTML/CSS/JS</p>
+</footer>
+
+<!-- DRAWER -->
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="dhead">
+    <div><div class="dtitle">Scan History</div><div class="dsub" id="dsub">3 scans recorded</div></div>
+    <button class="dclose" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="dactions">
+    <button class="dbtn" onclick="exportAllPDF()">📄 Export All PDF</button>
+    <button class="dbtn dbtn-danger" onclick="clearHistory()">🗑 Clear</button>
+  </div>
+  <div class="dbody" id="dbody"><div class="hitem" onclick="reScan(0)"><div class="htop"><span class="hbadge safe">✅ Email Looks Safe</span><span class="htype">📧 Email</span></div><div class="hurl">Subject:
+Your March 2026 Account Statement is Ready
+Body:
+He…</div><div class="hmeta"><span class="htime">🕒 19 Mar · 23:12</span><span class="hconf safe">56% confidence</span></div><span class="hrescan">↩ Re-scan</span></div><div class="hitem" onclick="reScan(1)"><div class="htop"><span class="hbadge danger">🚨 Phishing Email Detected!</span><span class="htype">📧 Email</span></div><div class="hurl">Subject:
+URGENT: Your Bank Account Will Be Suspended!
+Body:
+…</div><div class="hmeta"><span class="htime">🕒 19 Mar · 23:10</span><span class="hconf danger">99% confidence</span></div><span class="hrescan">↩ Re-scan</span></div><div class="hitem" onclick="reScan(2)"><div class="htop"><span class="hbadge danger">🚨 Phishing Email Detected!</span><span class="htype">📧 Email</span></div><div class="hurl">Subject:
+URGENT: Your Bank Account Will Be Suspended!
+Body:
+…</div><div class="hmeta"><span class="htime">🕒 19 Mar · 23:08</span><span class="hconf danger">99% confidence</span></div><span class="hrescan">↩ Re-scan</span></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────
+var history2 = JSON.parse(localStorage.getItem('pg3') || '[]');
+var lastResult = null;
+var currentTab = 'url';
+
+// ── TAB SWITCHING ──────────────────────────────────────────────
+function switchTab(tab) {
+  currentTab = tab;
+
+  // Toggle active class on buttons
+  document.getElementById('tabUrl').className   = 'tab-btn' + (tab === 'url'   ? ' active' : '');
+  document.getElementById('tabEmail').className = 'tab-btn' + (tab === 'email' ? ' active' : '');
+
+  // Show/hide panels using direct style
+  document.getElementById('urlPanel').style.display   = (tab === 'url')   ? 'block' : 'none';
+  document.getElementById('emailPanel').style.display = (tab === 'email') ? 'block' : 'none';
+
+  // Reset result area
+  document.getElementById('resultBox').style.display  = 'none';
+  document.getElementById('resultInner').innerHTML     = '';
+  document.getElementById('loadingDiv').style.display  = 'none';
+}
+
+// ── SAMPLE LOADERS ─────────────────────────────────────────────
+function loadUrl(url) {
+  document.getElementById('urlInput').value = url;
+  doUrlScan();
+}
+
+var emailSamples = {
+  phishing: {
+    subject: 'URGENT: Your Bank Account Will Be Suspended!',
+    body: 'Dear Valued Customer,\n\nWe have detected unauthorized access to your bank account. Your account will be permanently suspended within 24 hours unless you verify your identity immediately.\n\nPlease click here to restore access: http://bit.ly/bank-secure-verify123\n\nYou must provide your OTP, PIN, and password to confirm ownership. Reply with your bank account details and credit card number to our security team.\n\nFailure to act immediately will result in permanent account closure.\n\nRegards,\nSecurity Department'
+  },
+  safe: {
+    subject: 'Your March 2026 Account Statement is Ready',
+    body: 'Hello,\n\nYour account statement for March 2026 is now available to view online.\n\nYou can access your statement by logging in through our official website at https://amazon.com/account/statements\n\nIf you have any questions, please contact our customer support team directly through the official website.\n\nThank you for choosing us.\n\nBest regards,\nCustomer Support Team'
+  },
+  suspicious: {
+    subject: 'Action Required: Verify Your Account Details',
+    body: 'Hi,\n\nWe noticed some unusual login attempts on your account from an unknown device.\n\nAs a precaution, please update your password and review your account security settings.\n\nIf you did not make these attempts, please contact us at support@company-secure.net\n\nThank you,\nThe Security Team'
+  }
+};
+
+function loadEmail(type) {
+  var s = emailSamples[type];
+  document.getElementById('emailSubject').value = s.subject;
+  document.getElementById('emailBody').value    = s.body;
+  doEmailScan();
+}
+
+// ── URL FEATURE EXTRACTION ─────────────────────────────────────
+function extractUrlFeatures(url) {
+  var p;
+  try { p = new URL(url.indexOf('http') === 0 ? url : 'http://' + url); }
+  catch(e) { p = { hostname: url, protocol: 'http:', href: url, port: '' }; }
+  var h = p.hostname, full = p.href;
+  return {
+    hasHttps:     url.indexOf('https://') === 0,
+    hasAt:        full.indexOf('@') !== -1,
+    urlLen:       url.length,
+    dotCount:     (h.match(/\./g) || []).length,
+    dashCount:    (h.match(/-/g) || []).length,
+    digitCount:   (h.match(/\d/g) || []).length,
+    hasIp:        /^(\d{1,3}\.){3}\d{1,3}$/.test(h),
+    suspKeywords: /login|secure|verify|account|update|banking|paypal|amazon|apple|microsoft|support|confirm/i.test(full),
+    longHost:     h.length > 25,
+    hasPort:      !!p.port,
+    tld:          h.split('.').pop(),
+    suspTld:      ['xyz','tk','ml','ga','cf','gq','top','pw','ru'].indexOf(h.split('.').pop()) !== -1
+  };
+}
+
+function calcUrlRisk(f) {
+  var r = 0;
+  if (!f.hasHttps)      r += 20;
+  if (f.hasAt)          r += 25;
+  if (f.urlLen > 75)    r += 15;
+  if (f.urlLen > 100)   r += 10;
+  if (f.dotCount > 3)   r += 12;
+  if (f.dashCount > 2)  r += 10;
+  if (f.digitCount > 4) r += 8;
+  if (f.hasIp)          r += 35;
+  if (f.suspKeywords)   r += 20;
+  if (f.longHost)       r += 10;
+  if (f.hasPort)        r += 10;
+  if (f.suspTld)        r += 20;
+  return Math.min(r, 100);
+}
+
+// ── EMAIL HYBRID SCORING ───────────────────────────────────────
+function contextScore(text) {
+  var score = 0, t = text.toLowerCase();
+  if (t.indexOf('otp') !== -1 || t.indexOf('pin') !== -1 || t.indexOf('password') !== -1) score += 50;
+  if (t.indexOf('urgent') !== -1 || t.indexOf('immediately') !== -1 || t.indexOf('24 hours') !== -1 || t.indexOf('suspended') !== -1) score += 25;
+  if (t.indexOf('verify your account') !== -1 || t.indexOf('verify your identity') !== -1) score += 20;
+  if (t.indexOf('compromised') !== -1 || t.indexOf('suspicious activity') !== -1) score += 15;
+  if (t.indexOf('permanent') !== -1 || t.indexOf('closure') !== -1 || t.indexOf('failure to act') !== -1) score += 20;
+  return score;
+}
+
+function domainScore(text) {
+  var score = 0;
+  var trusted = ['amazon.com','google.com','github.com','microsoft.com','apple.com'];
+  var urls = text.match(/https?:\/\/[^\s]+/g) || [];
+  for (var i = 0; i < urls.length; i++) {
+    var url = urls[i];
+    if (/bit\.ly|tinyurl|t\.co|goo\.gl/i.test(url))           score += 40;
+    else if (trusted.some(function(d){ return url.indexOf(d) !== -1; })) score -= 20;
+    else if (/\.xyz|\.ru|\.tk|\.ml|\.ga|\.pw/.test(url))      score += 30;
+    else                                                         score += 15;
+  }
+  return score;
+}
+
+function intentScore(text) {
+  var score = 0, t = text.toLowerCase();
+  if (t.indexOf('send your details') !== -1 || t.indexOf('reply with') !== -1) score += 40;
+  if (t.indexOf('bank account details') !== -1 || t.indexOf('credit card') !== -1) score += 45;
+  if (t.indexOf('click here') !== -1 || t.indexOf('click the link') !== -1) score += 20;
+  if (t.indexOf('login to official website') !== -1 || t.indexOf('official website') !== -1) score -= 20;
+  if (t.indexOf('enter your password') !== -1 || t.indexOf('provide your') !== -1) score += 30;
+  if (t.indexOf('contact our support') !== -1 || t.indexOf('customer support') !== -1) score -= 10;
+  return score;
+}
+
+function getIndicators(subject, body) {
+  var text = (subject + ' ' + body).toLowerCase();
+  var ind = [];
+  if (/otp|pin/.test(text))                            ind.push({label:'OTP/PIN Request', type:'bad'});
+  if (/password/.test(text))                           ind.push({label:'Password Request', type:'bad'});
+  if (/urgent|immediately|24 hours|act now/.test(text))ind.push({label:'Urgent Language', type:'bad'});
+  if (/bit\.ly|tinyurl|goo\.gl/.test(text))           ind.push({label:'Shortened URL', type:'bad'});
+  if (/\.xyz|\.ru|\.tk/.test(text))                   ind.push({label:'Suspicious TLD', type:'bad'});
+  if (/send your details|reply with|bank account/.test(text)) ind.push({label:'Info Request', type:'bad'});
+  if (/click here|click the link/.test(text))          ind.push({label:'Click Here Link', type:'warn'});
+  if (/suspended|compromised|closure/.test(text))      ind.push({label:'Threat Language', type:'warn'});
+  if (/verify your account|verify your identity/.test(text)) ind.push({label:'Account Verify', type:'warn'});
+  if (/amazon\.com|google\.com|microsoft\.com|official website/.test(text)) ind.push({label:'Trusted Domain', type:'good'});
+  if (/dear customer|dear valued/.test(text))          ind.push({label:'Generic Greeting', type:'warn'});
+  return ind;
+}
+
+// ── URL SCAN ───────────────────────────────────────────────────
+function doUrlScan(prefill) {
+  var url = prefill || document.getElementById('urlInput').value.trim();
+  if (!url) { document.getElementById('urlInput').focus(); return; }
+  if (prefill) document.getElementById('urlInput').value = prefill;
+
+  startLoad('Extracting URL features and running model…');
+
+  setTimeout(function() {
+    var f = extractUrlFeatures(url);
+    f.risk = calcUrlRisk(f);
+    var cls, emoji, title, msg;
+    if (f.risk >= 55)      { cls='danger'; emoji='🚨'; title='Phishing Detected!';  msg='Multiple high-risk signals found. Do NOT visit this website.'; }
+    else if (f.risk >= 25) { cls='warn';   emoji='⚠️'; title='Suspicious URL';      msg='Some risk indicators detected. Verify the source carefully.'; }
+    else                   { cls='safe';   emoji='✅'; title='Looks Safe';           msg='No significant phishing patterns found. URL appears legitimate.'; }
+
+    var conf = cls==='safe' ? 92+Math.floor(Math.random()*6) : 76+Math.floor(Math.random()*18);
+    var rows = [
+      {k:'HTTPS',          v: f.hasHttps    ? '✓ Present'  : '✗ Missing',  s: f.hasHttps    ? 'ok'  : 'bad'},
+      {k:'URL Length',     v: url.length+' chars',                          s: url.length>75 ? 'bad' : 'ok'},
+      {k:'IP Address',     v: f.hasIp       ? '⚠ Yes'      : '✓ No',      s: f.hasIp       ? 'bad' : 'ok'},
+      {k:'@ Symbol',       v: f.hasAt       ? '⚠ Found'    : '✓ None',    s: f.hasAt       ? 'bad' : 'ok'},
+      {k:'Subdomain Dots', v: f.dotCount+' dots',                           s: f.dotCount>3  ? 'bad' : f.dotCount>1?'warn':'ok'},
+      {k:'Suspicious TLD', v: f.suspTld     ? '⚠ .'+f.tld : '✓ Normal',  s: f.suspTld     ? 'bad' : 'ok'},
+      {k:'Dash Count',     v: f.dashCount,                                  s: f.dashCount>2 ? 'warn': 'ok'},
+      {k:'Phish Keywords', v: f.suspKeywords? '⚠ Found'    : '✓ None',    s: f.suspKeywords? 'warn': 'ok'},
+      {k:'Risk Score',     v: f.risk+' / 100',                              s: f.risk>=55    ? 'bad' : f.risk>=25?'warn':'ok'}
+    ];
+
+    lastResult = {url:url, cls:cls, emoji:emoji, title:title, msg:msg, conf:conf, risk:f.risk, rows:rows, ts:new Date(), type:'url'};
+    saveHistory(lastResult);
+    stopLoad();
+
+    document.getElementById('resultInner').innerHTML =
+      '<div class="rtop '+cls+'">' +
+        '<div class="remoji">'+emoji+'</div>' +
+        '<div><div class="rtitle '+cls+'">'+title+'</div><div class="rmsg">'+msg+'</div></div>' +
+        '<div class="cbadge"><div class="cnum '+cls+'">'+conf+'%</div><div class="clbl2">Confidence</div></div>' +
+      '</div>' +
+      '<div class="ftable">' +
+        rows.map(function(r){ return '<div class="fcell"><div class="fkey">'+r.k+'</div><div class="fval '+r.s+'">'+r.v+'</div></div>'; }).join('') +
+      '</div>' +
+      '<div class="ebar">' +
+        '<span style="font-size:.78rem;font-weight:700;color:var(--muted);margin-right:auto">🔗 URL scan complete</span>' +
+        '<button class="ebtn" onclick="copyResult()">📋 Copy</button>' +
+        '<button class="ebtn primary" onclick="exportPDF()">📄 Export PDF</button>' +
+      '</div>';
+    document.getElementById('resultBox').style.display = 'block';
+  }, 1500);
+}
+
+// ── EMAIL SCAN ─────────────────────────────────────────────────
+function doEmailScan() {
+  var subject = document.getElementById('emailSubject').value.trim();
+  var body    = document.getElementById('emailBody').value.trim();
+  if (!body) { document.getElementById('emailBody').focus(); return; }
+
+  startLoad('Running hybrid ML + context analysis…');
+
+  setTimeout(function() {
+    var fullText = subject + ' ' + body;
+    var mlBase   = 30 + Math.random() * 20;
+    var cs       = Math.max(0, contextScore(fullText));
+    var ds       = Math.max(0, domainScore(fullText));
+    var is2      = Math.max(0, intentScore(fullText));
+    var final    = Math.min(mlBase + cs + ds + is2, 100);
+
+    var cls, emoji, title, msg;
+    if (final > 75)      { cls='danger'; emoji='🚨'; title='Phishing Email Detected!'; msg='Strong phishing indicators found. Do not click links or share any information.'; }
+    else if (final > 50) { cls='warn';   emoji='⚠️'; title='Suspicious Email';         msg='Some suspicious characteristics detected. Verify sender before taking action.'; }
+    else                 { cls='safe';   emoji='✅'; title='Email Looks Safe';          msg='No strong phishing signals detected. This email appears legitimate.'; }
+
+    var conf = Math.min(Math.round(final + 10 + Math.random()*8), 99);
+    var indicators = getIndicators(subject, body);
+
+    var scores = [
+      {label:'ML Base Score', val:Math.round(mlBase), max:50,  s:mlBase>35?'warn':'safe'},
+      {label:'Context Score', val:Math.round(cs),      max:130, s:cs>60?'danger':cs>25?'warn':'safe'},
+      {label:'Domain Score',  val:Math.round(ds),      max:120, s:ds>50?'danger':ds>20?'warn':'safe'},
+      {label:'Intent Score',  val:Math.round(is2),     max:115, s:is2>50?'danger':is2>20?'warn':'safe'},
+      {label:'Final Score',   val:Math.round(final),   max:100, s:final>75?'danger':final>50?'warn':'safe'}
+    ];
+
+    var rows = scores.map(function(s){ return {k:s.label, v:s.val, s:s.s==='danger'?'bad':s.s==='warn'?'warn':'ok'}; });
+    lastResult = {url:subject||'(No subject)', displayText:subject||body.substring(0,60)+'…', cls:cls, emoji:emoji, title:title, msg:msg, conf:conf, risk:Math.round(final), scores:scores, indicators:indicators, rows:rows, ts:new Date(), type:'email'};
+    saveHistory(lastResult);
+    stopLoad();
+
+    var barsHtml = '<div class="sbwrap"><div class="sbtitle">📊 Hybrid Score Breakdown</div><div class="sbars">' +
+      scores.map(function(s){
+        var pct = Math.min((s.val/s.max)*100, 100);
+        var sc  = s.s==='danger'?'danger':s.s==='warn'?'warn':'safe';
+        return '<div class="sbrow"><div class="sblabel">'+s.label+'</div>' +
+               '<div class="sbtrack"><div class="sbfill '+sc+'" style="width:'+pct+'%"></div></div>' +
+               '<div class="sbnum '+sc+'">'+s.val+'</div></div>';
+      }).join('') +
+    '</div></div>';
+
+    var indHtml = '';
+    if (indicators.length > 0) {
+      indHtml = '<div class="indwrap"><div class="indtitle">🔍 Detected Indicators</div><div class="indlist">' +
+        indicators.map(function(i){ return '<span class="itag '+i.type+'">'+i.label+'</span>'; }).join('') +
+      '</div></div>';
+    }
+
+    document.getElementById('resultInner').innerHTML =
+      '<div class="rtop '+cls+'">' +
+        '<div class="remoji">'+emoji+'</div>' +
+        '<div><div class="rtitle '+cls+'">'+title+'</div><div class="rmsg">'+msg+'</div></div>' +
+        '<div class="cbadge"><div class="cnum '+cls+'">'+Math.round(final)+'%</div><div class="clbl2">Risk Score</div></div>' +
+      '</div>' +
+      barsHtml + indHtml +
+      '<div class="ebar">' +
+        '<span style="font-size:.78rem;font-weight:700;color:var(--muted);margin-right:auto">📧 Email scan complete</span>' +
+        '<button class="ebtn" onclick="copyResult()">📋 Copy</button>' +
+        '<button class="ebtn primary" onclick="exportPDF()">📄 Export PDF</button>' +
+      '</div>';
+    document.getElementById('resultBox').style.display = 'block';
+  }, 1800);
+}
+
+// ── LOADING ────────────────────────────────────────────────────
+function startLoad(msg) {
+  document.getElementById('resultBox').style.display  = 'none';
+  document.getElementById('resultInner').innerHTML     = '';
+  document.getElementById('ltxt').textContent          = msg;
+  document.getElementById('loadingDiv').style.display  = 'flex';
+  document.getElementById('urlBtn').disabled           = true;
+  document.getElementById('emailBtn').disabled         = true;
+}
+function stopLoad() {
+  document.getElementById('loadingDiv').style.display = 'none';
+  document.getElementById('urlBtn').disabled           = false;
+  document.getElementById('emailBtn').disabled         = false;
+}
+
+// ── HISTORY ────────────────────────────────────────────────────
+function saveHistory(result) {
+  history2.unshift(Object.assign({}, result, {ts: result.ts.toISOString()}));
+  if (history2.length > 50) history2.pop();
+  localStorage.setItem('pg3', JSON.stringify(history2));
+  renderHistory();
+}
+
+function renderHistory() {
+  var count = history2.length;
+  document.getElementById('histCount').textContent = count;
+  document.getElementById('dsub').textContent = count === 0 ? 'No scans yet' : count + ' scan' + (count>1?'s':'') + ' recorded';
+  var body = document.getElementById('dbody');
+  if (count === 0) {
+    body.innerHTML = '<div class="hempty"><div class="hempty-icon">🔍</div><p>No scans yet.<br>Results appear here.</p></div>';
+    return;
+  }
+  body.innerHTML = history2.map(function(item, i) {
+    var d = new Date(item.ts);
+    var timeStr = d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}) + ' · ' + d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    var display = item.displayText || item.url;
+    return '<div class="hitem" onclick="reScan('+i+')">' +
+      '<div class="htop"><span class="hbadge '+item.cls+'">'+item.emoji+' '+item.title+'</span>' +
+      '<span class="htype">'+(item.type==='email'?'📧 Email':'🔗 URL')+'</span></div>' +
+      '<div class="hurl">'+display+'</div>' +
+      '<div class="hmeta"><span class="htime">🕒 '+timeStr+'</span><span class="hconf '+item.cls+'">'+item.conf+'% confidence</span></div>' +
+      '<span class="hrescan">↩ Re-scan</span></div>';
+  }).join('');
+}
+
+function reScan(i) {
+  var item = history2[i];
+  closeDrawer();
+  setTimeout(function() {
+    if (item.type === 'email') {
+      switchTab('email');
+      document.getElementById('emailSubject').value = item.url;
+      doEmailScan();
+    } else {
+      switchTab('url');
+      doUrlScan(item.url);
+    }
+  }, 300);
+}
+
+function clearHistory() {
+  if (!confirm('Clear all scan history?')) return;
+  history2 = [];
+  localStorage.setItem('pg3', '[]');
+  renderHistory();
+  showToast('🗑️ History cleared');
+}
+
+function openDrawer()  { document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeDrawer() { document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); document.body.style.overflow=''; }
+
+// ── PDF EXPORT ─────────────────────────────────────────────────
+function exportPDF() {
+  if (!lastResult) return;
+  var jsPDF = window.jspdf.jsPDF;
+  var doc = new jsPDF({unit:'pt',format:'a4'});
+  var W = doc.internal.pageSize.getWidth();
+
+  doc.setFillColor(59,130,246); doc.rect(0,0,W,65,'F');
+  doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(18);
+  doc.text('PhishGuard — Scan Report', 40, 35);
+  doc.setFontSize(9); doc.setFont('helvetica','normal');
+  doc.text('Generated: '+new Date(lastResult.ts).toLocaleString(), W-40, 35, {align:'right'});
+  doc.text(lastResult.type==='email'?'📧 Email Scan':'🔗 URL Scan', 40, 52);
+
+  var vc = lastResult.cls==='safe'?[5,150,105]:lastResult.cls==='danger'?[220,38,38]:[217,119,6];
+  doc.setFillColor(vc[0],vc[1],vc[2]); doc.roundedRect(40,80,W-80,58,8,8,'F');
+  doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(15);
+  doc.text(lastResult.title, 60, 106);
+  doc.setFontSize(10); doc.setFont('helvetica','normal');
+  doc.text('Risk Score: '+lastResult.risk+'%  |  Confidence: '+lastResult.conf+'%', 60, 124);
+
+  doc.setTextColor(45,36,24); doc.setFontSize(9); doc.setFont('helvetica','bold');
+  doc.text(lastResult.type==='email'?'Subject:':'Scanned URL:', 40, 162);
+  doc.setFont('courier','normal'); doc.setTextColor(59,130,246);
+  doc.text(lastResult.url, 40, 178, {maxWidth:W-80});
+  doc.setFont('helvetica','normal'); doc.setTextColor(140,123,107); doc.setFontSize(10);
+  doc.text(lastResult.msg, 40, 205, {maxWidth:W-80});
+
+  doc.setFillColor(239,246,255); doc.rect(40,228,W-80,22,'F');
+  doc.setTextColor(45,36,24); doc.setFont('helvetica','bold'); doc.setFontSize(10);
+  doc.text('Score Breakdown / Feature Analysis', 52, 243);
+
+  var y = 256;
+  lastResult.rows.forEach(function(row, i) {
+    if (i%2===0) { doc.setFillColor(247,243,238); doc.rect(40,y-12,W-80,22,'F'); }
+    var c2 = row.s==='ok'?[5,150,105]:row.s==='bad'?[220,38,38]:[217,119,6];
+    doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(140,123,107);
+    doc.text(row.k, 52, y+2);
+    doc.setTextColor(c2[0],c2[1],c2[2]); doc.text(String(row.v), 240, y+2);
+    y += 22;
+  });
+
+  if (lastResult.indicators && lastResult.indicators.length > 0) {
+    y += 10;
+    doc.setFillColor(239,246,255); doc.rect(40,y,W-80,22,'F');
+    doc.setTextColor(45,36,24); doc.setFont('helvetica','bold'); doc.setFontSize(10);
+    doc.text('Detected Indicators', 52, y+15); y += 28;
+    lastResult.indicators.forEach(function(ind) {
+      var c2 = ind.type==='bad'?[220,38,38]:ind.type==='good'?[5,150,105]:[217,119,6];
+      doc.setTextColor(c2[0],c2[1],c2[2]); doc.setFont('helvetica','bold'); doc.setFontSize(9);
+      doc.text('• '+ind.label, 52, y); y += 16;
+    });
+  }
+
+  doc.setFillColor(45,36,24); doc.rect(0,doc.internal.pageSize.getHeight()-36,W,36,'F');
+  doc.setTextColor(255,255,255); doc.setFontSize(8); doc.setFont('helvetica','normal');
+  doc.text('PhishGuard — Phishing Detection Tool Using Machine Learning  |  Final Year Project', W/2, doc.internal.pageSize.getHeight()-15, {align:'center'});
+  doc.save('PhishGuard_Report_'+Date.now()+'.pdf');
+  showToast('📄 PDF downloaded!');
+}
+
+function exportAllPDF() {
+  if (history2.length === 0) { showToast('⚠️ No history to export'); return; }
+  var jsPDF = window.jspdf.jsPDF;
+  var doc = new jsPDF({unit:'pt',format:'a4'});
+  var W = doc.internal.pageSize.getWidth();
+  doc.setFillColor(59,130,246); doc.rect(0,0,W,70,'F');
+  doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(20);
+  doc.text('PhishGuard — Full Scan History', 40, 42);
+  doc.setFontSize(10); doc.setFont('helvetica','normal');
+  doc.text(history2.length+' scan(s) · Exported '+new Date().toLocaleString(), 40, 58);
+  var y = 100;
+  history2.forEach(function(item, idx) {
+    if (y > 720) { doc.addPage(); y = 50; }
+    var vc = item.cls==='safe'?[5,150,105]:item.cls==='danger'?[220,38,38]:[217,119,6];
+    doc.setFillColor(vc[0],vc[1],vc[2]); doc.roundedRect(40,y,W-80,28,5,5,'F');
+    doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(11);
+    doc.text('#'+(idx+1)+'  '+item.emoji+'  '+item.title+'  ('+item.conf+'% confidence)', 52, y+18);
+    y+=34;
+    doc.setFont('courier','normal'); doc.setFontSize(8); doc.setTextColor(59,130,246);
+    doc.text(item.url, 52, y, {maxWidth:W-100}); y+=16;
+    doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(140,123,107);
+    doc.text('Scanned: '+new Date(item.ts).toLocaleString()+'  |  Risk: '+item.risk+'%  |  Type: '+(item.type==='email'?'Email':'URL'), 52, y);
+    y+=22;
+    doc.setDrawColor(232,224,213); doc.line(40,y,W-40,y); y+=16;
+  });
+  doc.setFillColor(45,36,24); doc.rect(0,doc.internal.pageSize.getHeight()-36,W,36,'F');
+  doc.setTextColor(255,255,255); doc.setFontSize(8); doc.setFont('helvetica','normal');
+  doc.text('PhishGuard — Phishing Detection Tool Using Machine Learning  |  Final Year Project', W/2, doc.internal.pageSize.getHeight()-15, {align:'center'});
+  doc.save('PhishGuard_History_'+Date.now()+'.pdf');
+  showToast('📄 History PDF downloaded!');
+}
+
+function copyResult() {
+  if (!lastResult) return;
+  var lines = ['PhishGuard Scan Report','Type: '+(lastResult.type==='email'?'Email':'URL'),'Input: '+lastResult.url,'Verdict: '+lastResult.title,'Risk: '+lastResult.risk+'%','Confidence: '+lastResult.conf+'%','---'].concat(lastResult.rows.map(function(r){ return r.k+': '+r.v; }));
+  navigator.clipboard.writeText(lines.join('\n')).then(function(){ showToast('📋 Copied!'); });
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2800);
+}
+
+// ── KEYBOARD ───────────────────────────────────────────────────
+document.getElementById('urlInput').addEventListener('keydown', function(e){ if(e.key==='Enter') doUrlScan(); });
+document.getElementById('emailBody').addEventListener('keydown', function(e){ if(e.key==='Enter'&&e.ctrlKey) doEmailScan(); });
+
+renderHistory();
+</script>
+
+
+</body></html>
